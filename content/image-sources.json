@@ -5,7 +5,9 @@
       "project": "profile",
       "selected_image": "portrait-original.jpg",
       "source_page": null,
-      "selection_note": "Original user-supplied IMG_7706.JPG, preserved byte-for-byte. The profile uses a CSS crop centered on the person on the right; no generative enhancement or face alteration is applied."
+      "selection_note": "Original user-supplied IMG_7706.JPG, preserved byte-for-byte. The profile uses a CSS crop centered on the person on the right; no generative enhancement or face alteration is applied.",
+      "social_image": "portrait-social.jpg",
+      "social_image_note": "Link previews use a non-generative 180 x 180 crop at x=505, y=735 from portrait-original.jpg, matching the homepage framing of the person on the right; exported as a 600 x 600 JPEG. The original photograph and on-page portrait remain unchanged."
     },
     {
       "project": "robot-challenge",

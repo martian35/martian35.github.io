@@ -29,6 +29,7 @@ if OPTIONS.public:
                 section['body'] = section['body'].replace(' The original report and presentation are available above.', '')
 PERSON = DATA['person']
 PROFILE_IMAGE = 'portrait-original.jpg' if not OPTIONS.public or PUBLICATION.get('profile_photo', False) else 'profile-mark.svg'
+SOCIAL_IMAGE = 'portrait-social.jpg' if PROFILE_IMAGE == 'portrait-original.jpg' else PROFILE_IMAGE
 ORIGIN = 'https://martian35.github.io'
 STYLE_PATH = ROOT / 'style.css' if OPTIONS.github_root else ROOT / 'dist/style.css'
 STYLE_REVISION = hashlib.sha256(STYLE_PATH.read_bytes()).hexdigest()[:12]
@@ -45,13 +46,19 @@ def anchor(label, url, cls=''):
     return f'<a href="{esc(url)}" class="{esc(cls)}"{attrs}>{esc(label)}</a>'
 
 
+def social_image_details():
+    if SOCIAL_IMAGE != 'portrait-social.jpg':
+        return ''
+    return '<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Portrait of Dong Hwi Kim">'
+
+
 def head(title, description, path='', prefix=''):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#ffffff"><link rel="canonical" href="{ORIGIN}/{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
-<meta property="og:url" content="{ORIGIN}/{path}"><meta property="og:image" content="{ORIGIN}/assets/{PROFILE_IMAGE}"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="{ORIGIN}/{path}"><meta property="og:image" content="{ORIGIN}/assets/{SOCIAL_IMAGE}"><meta property="og:image:secure_url" content="{ORIGIN}/assets/{SOCIAL_IMAGE}">{social_image_details()}<meta name="twitter:card" content="summary"><meta name="twitter:image" content="{ORIGIN}/assets/{SOCIAL_IMAGE}"><meta name="twitter:image:alt" content="Portrait of Dong Hwi Kim">
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}style.css?v={STYLE_REVISION}">
 <script src="{prefix}site.js?v={SCRIPT_REVISION}" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>'''
